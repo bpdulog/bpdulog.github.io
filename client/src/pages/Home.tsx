@@ -102,6 +102,33 @@ const liveProjects: {
   icon: typeof Calculator;
 }[] = [
   {
+    title: "Recession risk dashboard",
+    description:
+      "Combine nine leading and coincident indicators into a single 0-100 risk score, with a historical composite, yield-curve comparison, and adjustable weights.",
+    href: "https://bpdulog.github.io/econ-dashboard/",
+    repository: "https://github.com/bpdulog/econ-dashboard",
+    category: "Finance",
+    icon: ChartNoAxesCombined,
+  },
+  {
+    title: "Availability image generator",
+    description:
+      "Block out your weekly availability on a grid and export a crisp PNG schedule for interview and call replies. Everything runs in the browser.",
+    href: "https://bpdulog.github.io/availability-generator/",
+    repository: "https://github.com/bpdulog/availability-generator",
+    category: "Data & guides",
+    icon: Workflow,
+  },
+  {
+    title: "Open ALCO: FTP and ALM",
+    description:
+      "A browser-based funds transfer pricing and asset/liability tool: matched-maturity and pooled FTP, repricing gaps, stress tests, and ALCO report exports.",
+    href: "https://bpdulog.github.io/ftp_system_pages/",
+    repository: "https://github.com/bpdulog/ftp_system_pages",
+    category: "Finance",
+    icon: Database,
+  },
+  {
     title: "Time series forecasting",
     description:
       "Explore time series, fit forecasting models, review diagnostics, and export forecasts from your own data.",
