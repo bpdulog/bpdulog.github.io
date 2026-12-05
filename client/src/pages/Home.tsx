@@ -12,12 +12,6 @@ import {
   Workflow,
   ChartNoAxesCombined,
   Database,
-  Calculator,
-  Wallet,
-  Languages,
-  BookOpen,
-  Zap,
-  Shield,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
@@ -88,174 +82,114 @@ const spotlightLinks = [
   },
 ];
 
-const projectCategories = ["Finance", "Languages", "Data & guides"] as const;
+const site = "https://bpdulog.github.io";
+const source = "https://github.com/bpdulog";
 
-type ProjectCategory = (typeof projectCategories)[number];
+const featuredProjects = [
+  {
+    slug: "econ-dashboard",
+    name: "Recession risk dashboard",
+    question: "Is a recession coming?",
+    description:
+      "Nine economic indicators rolled into a single 0-100 risk score, with weights you can adjust.",
+    action: "See the risk score",
+    image: "recession-risk.webp",
+  },
+  {
+    slug: "ftp_system_pages",
+    name: "Open ALCO: FTP and ALM",
+    question: "Is each loan really making money?",
+    description:
+      "A full funds transfer pricing tool with stress tests and committee reports. Load the sample bank to try it.",
+    action: "Explore the sample bank",
+    image: "open-alco.webp",
+  },
+  {
+    slug: "timeseries-forecasting-app",
+    name: "Time series forecasting",
+    question: "Where is your data heading?",
+    description:
+      "Fit forecasting models to a sample series or your own file, check the diagnostics, and export the results.",
+    action: "Try a forecast",
+    image: "forecasting.webp",
+  },
+];
 
-const liveProjects: {
-  title: string;
-  description: string;
-  href: string;
-  repository: string;
-  category: ProjectCategory;
-  featured?: boolean;
-  icon: typeof Calculator;
-}[] = [
+type ProjectRow = {
+  question: string;
+  links: { name: string; slug: string }[];
+};
+
+const projectGroups: { title: string; rows: ProjectRow[] }[] = [
   {
-    title: "Recession risk dashboard",
-    description:
-      "Combine nine leading and coincident indicators into a single 0-100 risk score, with a historical composite, yield-curve comparison, and adjustable weights.",
-    href: "https://bpdulog.github.io/econ-dashboard/",
-    repository: "https://github.com/bpdulog/econ-dashboard",
-    category: "Finance",
-    icon: ChartNoAxesCombined,
+    title: "Money decisions",
+    rows: [
+      {
+        question: "What would extra loan payments save me?",
+        links: [{ name: "Loan amortization calculator", slug: "loan-amortization-calculator" }],
+      },
+      {
+        question: "Where is my money going?",
+        links: [{ name: "Personal budget tracker", slug: "personal-budget-tracker" }],
+      },
+      {
+        question: "What could my dividends grow into?",
+        links: [{ name: "Dividend projections", slug: "dividend-projections" }],
+      },
+      {
+        question: "What if I invested that money instead?",
+        links: [{ name: "Worth the Wait?", slug: "purchase-opportunity-cost" }],
+      },
+      {
+        question: "How big will my heating bill be?",
+        links: [{ name: "Utility bill forecast", slug: "utility-bill-forecast" }],
+      },
+      {
+        question: "Is driving faster worth the fuel?",
+        links: [{ name: "Fuel vs. time savings", slug: "fuel-time-calculator" }],
+      },
+    ],
   },
   {
-    title: "Availability image generator",
-    description:
-      "Block out your weekly availability on a grid and export a crisp PNG schedule for interview and call replies. Everything runs in the browser.",
-    href: "https://bpdulog.github.io/availability-generator/",
-    repository: "https://github.com/bpdulog/availability-generator",
-    category: "Data & guides",
-    icon: Workflow,
+    title: "Work and life",
+    rows: [
+      {
+        question: "I was laid off. What now?",
+        links: [{ name: "Next Chapter layoff guide", slug: "next-chapter-guide" }],
+      },
+      {
+        question: "Do I owe my parent's debts?",
+        links: [{ name: "Parent estate guide", slug: "parent-estate-guide" }],
+      },
+      {
+        question: "How do I share when I'm free?",
+        links: [{ name: "Availability image generator", slug: "availability-generator" }],
+      },
+      {
+        question: "How is my training going?",
+        links: [{ name: "Activity dashboard", slug: "activity-dashboard" }],
+      },
+    ],
   },
   {
-    title: "Open ALCO: FTP and ALM",
-    description:
-      "A browser-based funds transfer pricing and asset/liability tool: matched-maturity and pooled FTP, repricing gaps, stress tests, and ALCO report exports.",
-    href: "https://bpdulog.github.io/ftp_system_pages/",
-    repository: "https://github.com/bpdulog/ftp_system_pages",
-    category: "Finance",
-    icon: Database,
-  },
-  {
-    title: "Time series forecasting",
-    description:
-      "Explore time series, fit forecasting models, review diagnostics, and export forecasts from your own data.",
-    href: "https://bpdulog.github.io/timeseries-forecasting-app/",
-    repository: "https://github.com/bpdulog/timeseries-forecasting-app",
-    category: "Data & guides",
-    icon: ChartNoAxesCombined,
-  },
-  {
-    title: "Fuel vs. time savings",
-    description:
-      "Compare estimated fuel costs and travel times at different driving speeds, and see how much each minute saved costs.",
-    href: "https://bpdulog.github.io/fuel-time-calculator/",
-    repository: "https://github.com/bpdulog/fuel-time-calculator",
-    category: "Finance",
-    featured: true,
-    icon: Calculator,
-  },
-  {
-    title: "Activity dashboard",
-    description:
-      "Compare running and cycling workouts with weekly training time, activity trends, and session details. Upload a CSV to explore your data; the file stays in your browser.",
-    href: "https://bpdulog.github.io/activity-dashboard/",
-    repository: "https://github.com/bpdulog/activity-dashboard",
-    category: "Data & guides",
-    featured: true,
-    icon: ChartNoAxesCombined,
-  },
-  {
-    title: "Parent estate guide",
-    description:
-      "A guide for adult children on whether they owe a parent's debts, how to respond to debt collectors, and how to check if an estate is solvent.",
-    href: "https://bpdulog.github.io/parent-estate-guide/",
-    repository: "https://github.com/bpdulog/parent-estate-guide",
-    category: "Data & guides",
-    icon: Shield,
-  },
-  {
-    title: "Next Chapter layoff guide",
-    description:
-      "A practical guide for navigating a layoff, with a step-by-step checklist, questions for HR, and help comparing benefits and next steps.",
-    href: "https://bpdulog.github.io/next-chapter-guide/",
-    repository: "https://github.com/bpdulog/next-chapter-guide",
-    category: "Data & guides",
-    icon: BookOpen,
-  },
-  {
-    title: "Loan amortization calculator",
-    description:
-      "Work out a monthly payoff plan, try extra payments, and see what they do to the interest.",
-    href: "https://bpdulog.github.io/loan-amortization-calculator/",
-    repository: "https://github.com/bpdulog/loan-amortization-calculator",
-    category: "Finance",
-    icon: Calculator,
-  },
-  {
-    title: "Tagalog verb conjugator",
-    description:
-      "An interactive tool for Tagalog verb forms. I built it for studying.",
-    href: "https://bpdulog.github.io/tagalog-conjugator/",
-    repository: "https://github.com/bpdulog/tagalog-conjugator",
-    category: "Languages",
-    icon: Languages,
-  },
-  {
-    title: "Tagalog pronouns guide",
-    description:
-      "A guide to Tagalog pronouns, respectful speech, word order, verb forms, and focus.",
-    href: "https://bpdulog.github.io/tagalog-pronouns-guide/",
-    repository: "https://github.com/bpdulog/tagalog-pronouns-guide",
-    category: "Languages",
-    icon: BookOpen,
-  },
-  {
-    title: "Dividend projections",
-    description:
-      "Model dividend growth, price appreciation, and regular contributions over time.",
-    href: "https://bpdulog.github.io/dividend-projections/",
-    repository: "https://github.com/bpdulog/dividend-projections",
-    category: "Finance",
-    icon: ChartNoAxesCombined,
-  },
-  {
-    title: "Funds transfer pricing (FTP)",
-    description:
-      "A simulator that shows how a bank prices loans, credits deposits, and separates out interest-rate risk.",
-    href: "https://bpdulog.github.io/funds-transfer-pricing/",
-    repository: "https://github.com/bpdulog/funds-transfer-pricing",
-    category: "Finance",
-    featured: true,
-    icon: Sparkles,
-  },
-  {
-    title: "Personal budget tracker",
-    description:
-      "A budget tracker that runs in the browser. Your data stays on your computer, and you can import transactions from a CSV.",
-    href: "https://bpdulog.github.io/personal-budget-tracker/",
-    repository: "https://github.com/bpdulog/personal-budget-tracker",
-    category: "Finance",
-    icon: Wallet,
-  },
-  {
-    title: "Utility bill forecast",
-    description:
-      "Estimate monthly gas and electric bills from usage and weather, with winter scenarios and thermostat setback savings.",
-    href: "https://bpdulog.github.io/utility-bill-forecast/",
-    repository: "https://github.com/bpdulog/utility-bill-forecast",
-    category: "Finance",
-    icon: Zap,
-  },
-  {
-    title: "Worth the Wait?",
-    description:
-      "Explore what a purchase price could become if it were invested instead, with adjustable returns and time horizons.",
-    href: "https://bpdulog.github.io/purchase-opportunity-cost/",
-    repository: "https://github.com/bpdulog/purchase-opportunity-cost",
-    category: "Finance",
-    icon: ChartNoAxesCombined,
-  },
-  {
-    title: "Polish cases guide",
-    description:
-      "An interactive guide to the seven Polish cases and how they're used in sentences.",
-    href: "https://bpdulog.github.io/polish-cases-guide/",
-    repository: "https://github.com/bpdulog/polish-cases-guide",
-    category: "Languages",
-    icon: Languages,
+    title: "Learn something",
+    rows: [
+      {
+        question: "How does a bank price a loan?",
+        links: [{ name: "Funds transfer pricing simulator", slug: "funds-transfer-pricing" }],
+      },
+      {
+        question: "How does Tagalog grammar work?",
+        links: [
+          { name: "Verb conjugator", slug: "tagalog-conjugator" },
+          { name: "Pronouns guide", slug: "tagalog-pronouns-guide" },
+        ],
+      },
+      {
+        question: "What are the seven Polish cases?",
+        links: [{ name: "Polish cases guide", slug: "polish-cases-guide" }],
+      },
+    ],
   },
 ];
 
@@ -344,16 +278,6 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 export default function Home() {
   const [profile, setProfile] = useState<GitHubProfile | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
-  const [projectFilter, setProjectFilter] = useState<ProjectCategory | "All">(
-    "All",
-  );
-
-  const featuredProjects = liveProjects.filter((project) => project.featured);
-  const otherProjects = liveProjects.filter(
-    (project) =>
-      !project.featured &&
-      (projectFilter === "All" || project.category === projectFilter),
-  );
 
   useEffect(() => {
     let cancelled = false;
@@ -697,6 +621,143 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="projects" className="container pb-20 sm:pb-28">
+          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <SectionEyebrow>Projects</SectionEyebrow>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+                Things I&apos;ve built.
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+              Pick a question. Each one opens a working page in your browser.
+            </p>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {featuredProjects.map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.22 }}
+                transition={{ duration: 0.72, delay: index * 0.06 }}
+                className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-amber-200/15 bg-white/6 backdrop-blur-2xl transition-colors duration-300 hover:border-amber-200/40 hover:bg-white/8 has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-offset-2 has-[h3_a:focus-visible]:outline-amber-200"
+              >
+                <div className="overflow-hidden border-b border-white/10">
+                  <img
+                    src={`${import.meta.env.BASE_URL}projects/${project.image}`}
+                    alt=""
+                    width={960}
+                    height={600}
+                    loading="lazy"
+                    className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
+                    {project.name}
+                  </p>
+                  <h3 className="mt-3 text-2xl font-medium tracking-[-0.03em] text-white">
+                    <a
+                      href={`${site}/${project.slug}/`}
+                      className="outline-none after:absolute after:inset-0"
+                    >
+                      {project.question}
+                    </a>
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-300">
+                    {project.description}
+                  </p>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6 text-sm">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center gap-2 rounded-full bg-amber-200 px-4 py-2 font-medium text-slate-950 transition-colors group-hover:bg-amber-100"
+                    >
+                      {project.action} <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                    <a
+                      href={`${source}/${project.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Source for ${project.name}`}
+                      className="relative z-10 py-1 text-slate-400 transition hover:text-white"
+                    >
+                      Source
+                    </a>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {projectGroups.map((group) => (
+              <div key={group.title}>
+                <h3 className="text-xs uppercase tracking-[0.28em] text-amber-100">
+                  {group.title}
+                </h3>
+                <ul className="mt-3 divide-y divide-white/10 border-y border-white/10">
+                  {group.rows.map((row) =>
+                    row.links.length === 1 ? (
+                      <li key={row.question}>
+                        <a
+                          href={`${site}/${row.links[0].slug}/`}
+                          className="group flex items-center justify-between gap-4 px-2 py-4 transition-colors hover:bg-white/5"
+                        >
+                          <span>
+                            <span className="block text-base font-medium text-white group-hover:text-amber-100">
+                              {row.question}
+                            </span>
+                            <span className="mt-1 block text-sm text-slate-400">
+                              {row.links[0].name}
+                            </span>
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 text-slate-500 transition group-hover:text-amber-100"
+                          />
+                        </a>
+                      </li>
+                    ) : (
+                      <li key={row.question} className="px-2 py-4">
+                        <p className="text-base font-medium text-white">
+                          {row.question}
+                        </p>
+                        <div className="mt-1 flex flex-wrap gap-x-5 text-sm">
+                          {row.links.map((link) => (
+                            <a
+                              key={link.slug}
+                              href={`${site}/${link.slug}/`}
+                              className="inline-flex items-center gap-1 py-1 text-slate-300 underline decoration-white/25 underline-offset-4 transition hover:text-amber-100"
+                            >
+                              {link.name}
+                              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                            </a>
+                          ))}
+                        </div>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-8 text-sm text-slate-400">
+            Source code for every project is on{" "}
+            <a
+              href={source}
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-200 underline underline-offset-4 hover:text-white"
+            >
+              GitHub
+            </a>
+            .
+          </p>
+        </section>
+
         <section className="container pb-20 sm:pb-28">
           <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
             <motion.div
@@ -746,145 +807,6 @@ export default function Home() {
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        <section className="container pb-24 sm:pb-32">
-          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <SectionEyebrow>Projects</SectionEyebrow>
-              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-                Things I&apos;ve built.
-              </h2>
-            </div>
-            <p className="max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
-              Most are small, single-purpose tools. Each one links to its
-              source.
-            </p>
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-3">
-            {featuredProjects.map((project, index) => {
-              const Icon = project.icon;
-
-              return (
-                <motion.article
-                  key={project.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.22 }}
-                  transition={{ duration: 0.72, delay: index * 0.06 }}
-                  className="group relative overflow-hidden rounded-[2rem] border border-amber-200/15 bg-white/6 p-6 backdrop-blur-2xl transition duration-500 hover:-translate-y-1.5 hover:border-amber-200/30 hover:bg-white/8 sm:p-7"
-                >
-                  <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-amber-200/15 bg-amber-200/5 blur-[1px] transition duration-500 group-hover:scale-110" />
-                  <div className="relative flex h-full flex-col justify-between gap-8">
-                    <div>
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-200/20 bg-amber-200/10 text-amber-100">
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="rounded-full border border-white/10 bg-slate-950/50 px-3 py-1.5 text-xs uppercase tracking-[0.24em] text-slate-300">
-                          {project.category}
-                        </span>
-                      </div>
-                      <h3 className="mt-7 text-2xl font-medium tracking-[-0.03em] text-white">
-                        {project.title}
-                      </h3>
-                      <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 text-sm">
-                      <a
-                        href={project.href}
-                        className="inline-flex items-center gap-2 text-amber-100 transition hover:text-white"
-                      >
-                        Open project <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                      <a
-                        href={project.repository}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-slate-400 transition hover:text-white"
-                      >
-                        View source
-                      </a>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filter projects">
-            {(["All", ...projectCategories] as const).map((category) => (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={projectFilter === category}
-                onClick={() => setProjectFilter(category)}
-                className={
-                  projectFilter === category
-                    ? "rounded-full border border-amber-200/40 bg-amber-200/15 px-3 py-1.5 text-[13px] sm:px-4 sm:text-sm text-amber-100 transition"
-                    : "rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[13px] sm:px-4 sm:text-sm text-slate-400 transition hover:border-white/20 hover:text-white"
-                }
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProjects.map((project) => {
-              const Icon = project.icon;
-
-              return (
-                <motion.article
-                  key={project.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4 }}
-                  className="group flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-2xl transition duration-300 hover:border-amber-200/25 hover:bg-white/8"
-                >
-                  <div>
-                    <div className="flex items-start gap-3">
-                      <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-200/20 bg-amber-200/10 text-amber-100">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <h3 className="pt-0.5 text-lg leading-7 font-medium tracking-[-0.02em] text-white">
-                        <a
-                          href={project.href}
-                          className="transition hover:text-amber-100"
-                        >
-                          {project.title}
-                        </a>
-                      </h3>
-                    </div>
-                    <p className="mt-3 text-sm leading-6 text-slate-400">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 text-sm">
-                    <a
-                      href={project.href}
-                      className="inline-flex items-center gap-1.5 text-amber-100 transition hover:text-white"
-                    >
-                      Open <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={project.repository}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-slate-500 transition hover:text-white"
-                    >
-                      Source
-                    </a>
-                  </div>
-                </motion.article>
-              );
-            })}
           </div>
         </section>
 
